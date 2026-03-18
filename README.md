@@ -98,6 +98,7 @@ pip install -r requirements.txt
 ## Apply Migrations
 
 python manage.py makemigrations
+
 python manage.py migrate
 
 ## Setup .env
