@@ -88,7 +88,7 @@ We would like to thank our guides and institution for their support in completin
 ### 🔹 Step 1: Clone the Repository
 
 git clone https://github.com/akhaja-dhruvi/Swastik-Samaj-Donation.git
-cd swastik-donation
+
 
 
 ## Install Dependencies
