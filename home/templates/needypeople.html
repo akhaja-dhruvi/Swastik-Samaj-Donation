@@ -1,0 +1,103 @@
+{% extends 'home.html' %}
+{% block content %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/needypeople.css' %}">
+
+<div class="page-content">
+  <!-- ================= NEEDY PEOPLE HERO ================= -->
+  <section class="py-5 text-center">
+    <div class="container">
+      <h1 class="fw-bold mb-3" style="color: #8c1d40; font-family: 'Playfair Display', serif;">
+        Needy People
+      </h1>
+
+      <p class="text-muted mx-auto" style="max-width: 800px">
+        Connect directly with individuals in urgent need of financial assistance. Your support can make a real
+        difference.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= NEEDY PEOPLE LIST ================= -->
+  <section class="container py-5">
+    <div class="table-responsive">
+      <table class="table table-striped table-hover">
+        <thead class="table-dark">
+          <tr>
+            <th>Name</th>
+            <th>Amount Needed</th>
+            <th>Raised Amount</th>
+            <th> Proof </th>
+            <th>Reason</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% if needypeople %}
+          {% for person in needypeople %}
+          <tr>
+            <td>{{ person.needyperson_name }}</td>
+            <td>₹{{ person.amount }}</td>
+            <td>₹{{ person.raised_amount }}</td>
+            <td>
+              {% if person.proof %}
+              <img src="{{ person.proof.url }}" height="100px" width="100px" />
+              {% else %}
+              No Proof Uploaded
+              {% endif %}
+            </td>
+            <td>{{ person.reason }}</td>
+            <td>
+
+              {% if person.email %}
+              <a href="mailto:{{ person.email }}" class="contact-link">{{ person.email }}</a>
+              {% else %}
+              N/A
+              {% endif %}
+            </td>
+            <td>
+              {% if person.phone %}
+              <a href="tel:{{ person.phone }}" class="contact-link">{{ person.phone }}</a>
+              {% else %}
+              N/A
+              {% endif %}
+            </td>
+            <td>
+              <a href="{% url 'donate_needy' person.id %}" class="btn btn-outline-danger btn-sm">Donate</a>
+            </td>
+          </tr>
+          {% endfor %}
+          {% else %}
+          <tr>
+            <td colspan="6" class="text-center">No needy people listed at the moment.</td>
+          </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <section class="py-5">
+    <div class="container text-center">
+      <div class="p-5 rounded-4 shadow-lg" style="
+          background: linear-gradient(135deg, #8c1d40, #d63a6c);
+          color: white;
+        ">
+        <h2 class="fw-bold mb-3">Make a Direct Impact</h2>
+
+        <p class="mb-4">
+          Contact and support those in need. Every contribution counts.
+        </p>
+
+        <a href="{% url 'fundraisers' %}" class="btn btn-light fw-semibold px-4 py-2 rounded-pill">
+          View Fundraisers
+        </a>
+      </div>
+    </div>
+  </section>
+</div>
+
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends 'home.html' %}
+{% load static %}
+{% block extra_head %}
+<link href="{% static 'css/join_event.css' %}" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" />
+{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+  <h2>Join Events</h2>
+  <form method="POST" action="{% url 'create_checkout_session' %}">
+    {% csrf_token %}
+    <!-- name -->
+    <div class="input-group form-group">
+      <label class="input-group-text">Name:</label>
+      <input class="form-control" type="text" name="name" required />
+    </div>
+    {% if event %}
+    <div class="input-group form-group">
+      <label class="input-group-text">Event Name:</label>
+      <span class="ms-3 bg-light w-50 px-3">{{ event.title }}</span>
+    </div>
+    {% endif %}
+    <!-- email-->
+    <div class="input-group form-group">
+      <label class="input-group-text">Email:</label>
+      <input class="form-control" type="email" value="{{ user.email }}" name="email" required />
+    </div>
+    <div class="input-group form-group">
+      <label class="input-group-text">Phone no:</label>
+      <input class="form-control" type="tel" name="phone" required />
+    </div>
+    <!-- reason -->
+    <div class="form-group input-group">
+      <label class="input-group-text">Message:</label>
+      <textarea class="form-control" name="message" required></textarea>
+    </div>
+    <!-- amount-->
+    <div class="form-group input-group">
+      <label class="input-group-text">Amount</label>
+      <input class="form-control" type="number" name="amount" required />
+    </div>
+    <input class="form-control" type="text" value="{{ event.title }}" name="event_name" required hidden />
+    <input class="form-control" type="text" value="{{ event.id }}" name="event_id" required hidden />
+    <button type="submit" class="btn-submit">Donate</button>
+  </form>
+</div>
+
+{% endblock %}

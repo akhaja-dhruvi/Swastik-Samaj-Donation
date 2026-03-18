@@ -1,0 +1,505 @@
+{% extends 'home.html' %}
+{% block content %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/needypeople.css' %}">
+
+<style>
+    /* Event Section Styles */
+    .events-section {
+        padding: 40px 0;
+    }
+
+    .section-header {
+        text-align: center;
+        margin-bottom: 50px;
+    }
+
+    .section-header h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 2.5rem;
+        color: #8c1d40;
+        margin-bottom: 15px;
+    }
+
+    .section-header p {
+        color: #666;
+        font-size: 1.1rem;
+    }
+
+    /* Category Section */
+    .category-section {
+        margin-bottom: 60px;
+    }
+
+    .category-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 30px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #e9ecef;
+    }
+
+    .category-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+    }
+
+    .category-past .category-icon {
+        background: linear-gradient(135deg, #6c757d, #adb5bd);
+        color: white;
+    }
+
+    .category-current .category-icon {
+        background: linear-gradient(135deg, #10b981, #34d399);
+        color: white;
+    }
+
+    .category-future .category-icon {
+        background: linear-gradient(135deg, #8c1d40, #c03a6b);
+        color: white;
+    }
+
+    .category-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .category-past .category-title { color: #6c757d; }
+    .category-current .category-title { color: #10b981; }
+    .category-future .category-title { color: #8c1d40; }
+
+    .category-count {
+        margin-left: auto;
+        background: #f8f9fa;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        color: #666;
+        font-weight: 500;
+    }
+
+    /* Event Cards */
+    .event-card {
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .event-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    }
+
+    .event-image {
+        position: relative;
+        height: 200px;
+        overflow: hidden;
+    }
+
+    .event-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+
+    .event-card:hover .event-image img {
+        transform: scale(1.1);
+    }
+
+    .event-status {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        padding: 6px 16px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+
+    .status-past {
+        background: rgba(108, 117, 125, 0.9);
+        color: white;
+    }
+
+    .status-current {
+        background: rgba(16, 185, 129, 0.9);
+        color: white;
+    }
+
+    .status-future {
+        background: rgba(140, 29, 64, 0.9);
+        color: white;
+    }
+
+    .event-body {
+        padding: 25px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .event-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 12px;
+        line-height: 1.4;
+    }
+
+    .event-description {
+        color: #666;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin-bottom: 20px;
+        flex: 1;
+    }
+
+    .event-details {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .event-detail {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.9rem;
+        color: #555;
+    }
+
+    .event-detail i {
+        color: #8c1d40;
+        width: 20px;
+    }
+
+    .event-progress {
+        margin-bottom: 20px;
+    }
+
+    .progress-label {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.85rem;
+        margin-bottom: 8px;
+        color: #666;
+    }
+
+    .progress-bar-custom {
+        height: 8px;
+        background: #e9ecef;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    .progress-bar-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #8c1d40, #c03a6b);
+        border-radius: 10px;
+        transition: width 1s ease;
+    }
+
+    .event-actions {
+        display: flex;
+        gap: 10px;
+    }
+
+    .btn-donate {
+        flex: 1;
+        padding: 12px 20px;
+        border-radius: 25px;
+        font-weight: 600;
+        text-align: center;
+        transition: all 0.3s ease;
+        text-decoration: none;
+    }
+
+    .btn-donate-primary {
+        background: linear-gradient(135deg, #8c1d40, #c03a6b);
+        color: white;
+    }
+
+    .btn-donate-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(140, 29, 64, 0.4);
+        color: white;
+    }
+
+    .btn-donate-disabled {
+        background: #e9ecef;
+        color: #999;
+        cursor: not-allowed;
+    }
+
+    /* Empty state */
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        color: #999;
+    }
+
+    .empty-state i {
+        font-size: 4rem;
+        margin-bottom: 20px;
+        opacity: 0.3;
+    }
+
+    .empty-state h4 {
+        color: #666;
+        margin-bottom: 10px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .section-header h2 {
+            font-size: 2rem;
+        }
+
+        .category-title {
+            font-size: 1.4rem;
+        }
+
+        .category-count {
+            display: none;
+        }
+    }
+</style>
+
+<div class="events-section mt-5 pt-4">
+    <div class="container">
+        <!-- Section Header -->
+        <div class="section-header">
+            <h2>📅 Our Events</h2>
+            <p>Join our events and make a difference in the community</p>
+        </div>
+
+        <!-- Current Events -->
+        {% if current_events %}
+        <div class="category-section category-current">
+            <div class="category-header">
+                <div class="category-icon">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <h3 class="category-title">Current Events</h3>
+                <span class="category-count">{{ current_events|length }} active</span>
+            </div>
+            
+            <div class="row g-4">
+                {% for event in current_events %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="event-card">
+                        <div class="event-image">
+                            {% if event.image %}
+                                <img src="{{ event.image.url }}" alt="{{ event.title }}">
+                            {% else %}
+                                <img src="{% static 'images/event-default.jpg' %}" alt="{{ event.title }}">
+                            {% endif %}
+                            <span class="event-status status-current">
+                                <i class="fas fa-fire me-1"></i> Active
+                            </span>
+                        </div>
+                        <div class="event-body">
+                            <h4 class="event-title">{{ event.title }}</h4>
+                            <p class="event-description">{{ event.description|truncatewords:20 }}</p>
+                            
+                            <div class="event-details">
+                                <div class="event-detail">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    <span>{{ event.start_date|date:"M d, Y" }} - {{ event.end_date|date:"M d, Y" }}</span>
+                                </div>
+                                <div class="event-detail">
+                                    <i class="fas fa-bullseye"></i>
+                                    <span>Target: ₹{{ event.target_amount }}</span>
+                                </div>
+                                <div class="event-detail">
+                                    <i class="fas fa-hand-holding-heart"></i>
+                                    <span>Raised: ₹{{ event.collected }}</span>
+                                </div>
+                            </div>
+                            
+                            <div class="event-progress">
+                                <div class="progress-label">
+                                    <span>Progress</span>
+                                    <span>{% widthratio event.collected event.target_amount 100 %}%</span>
+                                </div>
+                                <div class="progress-bar-custom">
+                                    <!-- <div class="progress-bar-fill" style="width: {% widthratio event.collected event.target_amount 100 %}%"></div> -->
+                                </div>
+                            </div>
+                            
+                            <div class="event-actions">
+                                <a href="{% url 'join_event' event.pk %}" class="btn-donate btn-donate-primary">
+                                    <i class="fas fa-heart me-2"></i>Donate Now
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Future Events -->
+        {% if future_events %}
+        <div class="category-section category-future">
+            <div class="category-header">
+                <div class="category-icon">
+                    <i class="fas fa-calendar-plus"></i>
+                </div>
+                <h3 class="category-title">Upcoming Events</h3>
+                <span class="category-count">{{ future_events|length }} upcoming</span>
+            </div>
+            
+            <div class="row g-4">
+                {% for event in future_events %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="event-card">
+                        <div class="event-image">
+                            {% if event.image %}
+                                <img src="{{ event.image.url }}" alt="{{ event.title }}">
+                            {% else %}
+                                <img src="{% static 'images/event-default.jpg' %}" alt="{{ event.title }}">
+                            {% endif %}
+                            <span class="event-status status-future">
+                                <i class="fas fa-clock me-1"></i> Upcoming
+                            </span>
+                        </div>
+                        <div class="event-body">
+                            <h4 class="event-title">{{ event.title }}</h4>
+                            <p class="event-description">{{ event.description|truncatewords:20 }}</p>
+                            
+                            <div class="event-details">
+                                <div class="event-detail">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    <span>{{ event.start_date|date:"M d, Y" }} - {{ event.end_date|date:"M d, Y" }}</span>
+                                </div>
+                                <div class="event-detail">
+                                    <i class="fas fa-bullseye"></i>
+                                    <span>Target: ₹{{ event.target_amount }}</span>
+                                </div>
+                                <div class="event-detail">
+                                    <i class="fas fa-hand-holding-heart"></i>
+                                    <span>Raised: ₹{{ event.collected }}</span>
+                                </div>
+                            </div>
+                            
+                            <div class="event-progress">
+                                <div class="progress-label">
+                                    <span>Progress</span>
+                                    <span>{% widthratio event.collected event.target_amount 100 %}%</span>
+                                </div>
+                                <div class="progress-bar-custom">
+                                    <!-- <div class="progress-bar-fill" style="width: {% widthratio event.collected event.target_amount 100 %}%"></div> -->
+                                </div>
+                            </div>
+                            
+                            <div class="event-actions">
+                                <a href="{% url 'get_notify' event.id %}" class="btn-donate btn-donate-primary">
+                                    <i class="fas fa-bell me-2"></i>Get Notified
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Past Events -->
+        {% if past_events %}
+        <div class="category-section category-past">
+            <div class="category-header">
+                <div class="category-icon">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <h3 class="category-title">Past Events</h3>
+                <span class="category-count">{{ past_events|length }} completed</span>
+            </div>
+            
+            <div class="row g-4">
+                {% for event in past_events %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="event-card" style="opacity: 0.85;">
+                        <div class="event-image">
+                            {% if event.image %}
+                                <img src="{{ event.image.url }}" alt="{{ event.title }}">
+                            {% else %}
+                                <img src="{% static 'images/event-default.jpg' %}" alt="{{ event.title }}">
+                            {% endif %}
+                            <span class="event-status status-past">
+                                <i class="fas fa-check me-1"></i> Completed
+                            </span>
+                        </div>
+                        <div class="event-body">
+                            <h4 class="event-title">{{ event.title }}</h4>
+                            <p class="event-description">{{ event.description|truncatewords:20 }}</p>
+                            
+                            <div class="event-details">
+                                <div class="event-detail">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    <span>{{ event.start_date|date:"M d, Y" }} - {{ event.end_date|date:"M d, Y" }}</span>
+                                </div>
+                                <div class="event-detail">
+                                    <i class="fas fa-bullseye"></i>
+                                    <span>Target: ₹{{ event.target_amount }}</span>
+                                </div>
+                                <div class="event-detail">
+                                    <i class="fas fa-hand-holding-heart"></i>
+                                    <span>Raised: ₹{{ event.collected }}</span>
+                                </div>
+                            </div>
+                            
+                            <div class="event-progress">
+                                <div class="progress-label">
+                                    <span>Final Progress</span>
+                                    <span>{% widthratio event.collected event.target_amount 100 %}%</span>
+                                </div>
+                                <div class="progress-bar-custom">
+                                    <!-- <div class="progress-bar-fill" style="width: {% widthratio event.collected event.target_amount 100 %}%"></div> -->
+                                </div>
+                            </div>
+                            
+                            <div class="event-actions">
+                                <span class="btn-donate btn-donate-disabled">
+                                    <i class="fas fa-history me-2"></i>Event Ended
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Empty State -->
+        {% if not past_events and not current_events and not future_events %}
+        <div class="empty-state">
+            <i class="fas fa-calendar-times"></i>
+            <h4>No Events Available</h4>
+            <p>Check back later for upcoming events and campaigns.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,116 @@
+{% extends 'home.html' %} {% block content %} {% load static %}
+<style>
+  body {
+    font-family: "Poppins", sans-serif;
+    background-size: cover;
+    background-attachment: fixed;
+    min-height: 100vh;
+    transition: background-image 0.5s ease-in-out;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(2px);
+    z-index: -1;
+    transition: all 0.3s ease-in-out;
+  }
+
+  .page-content {
+    opacity: 0;
+    animation: fadeIn 0.5s ease-in-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+
+<div class="page-content">
+  <!-- ================= FUNDRAISERS HERO ================= -->
+  <section class="py-5 text-center">
+    <div class="container">
+      <h1
+        class="fw-bold mb-3"
+        style="color: #8c1d40; font-family: &quot;Playfair Display&quot;, serif"
+      >
+        Fundraisers
+      </h1>
+
+      <p class="text-muted mx-auto" style="max-width: 800px">
+        Support verified causes and help bring meaningful change to individuals,
+        families, and the Samaj.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= FUNDRAISER LIST ================= -->
+  <section class="container py-5">
+    <div class="row g-4">
+      {% if donationcard %} {% for i in donationcard %}
+      <div class="col-md-4">
+        <div class="card border-0 shadow-lg h-100 rounded-4">
+          {% if i.image %}
+          <img
+            src="{{ i.image.url }}"
+            class="card-img-top rounded-top-4"
+            alt="{{ i.title }}"
+            style="height: 300px"
+          />
+          {% else %}
+          <img
+            src="{% static 'logo.png' %}"
+            class="card-img-top rounded-top-4"
+            alt="Default image"
+          />
+          {% endif %}
+
+          <div class="card-body p-4">
+            <h5 class="fw-bold mb-2" style="color: #8c1d40">{{ i.title }}</h5>
+
+            <p class="text-muted small">{{ i.description }}</p>
+
+            <!-- Progress -->
+            <div class="mb-2">
+              <div class="d-flex justify-content-between small fw-semibold">
+                 <span> Total Collections ₹ {{ i.collected }}</span>
+                 <!-- <span>₹ {{ i.goal|default:0 }}</span> -->
+              </div>
+              <!-- <div class="progress" style="height: 8px">
+                <div class="progress-bar bg-danger" style="width: 50%"></div>
+              </div> -->
+            </div>
+
+            <a
+              href="{% url 'donate' i.id %}"
+              class="btn btn-outline-danger w-100 mt-3 rounded-pill"
+            >
+              Donate Now
+            </a>
+          </div>
+        </div>
+      </div>
+      {% endfor %} {% endif %}
+
+     
+
+    </div>
+  </section>
+
+
+
+ 
+  
+
+
+   {% endblock %}
+</div>

@@ -1,0 +1,31 @@
+ * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        background-color: #f4f6f8;
+      }
+
+      /* Navbar */
+      .navbar {
+        background-color: #1e3c72;
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        padding: 15px 40px;
+        align-items: center;
+      }
+
+      .navbar a {
+        color: white;
+        margin-left: 20px;
+        text-decoration: none;
+        font-weight: bold;
+      }
+
+      .logo {
+        font-size: 24px;
+      }

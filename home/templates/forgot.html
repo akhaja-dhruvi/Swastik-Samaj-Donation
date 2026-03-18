@@ -1,0 +1,68 @@
+{% extends 'home.html' %}
+
+{% load static %}
+
+{% block extra_head %}
+<style>
+.forgot-box {
+    font-family: sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 100px 0px;
+}
+
+form {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    display: grid;
+    gap: 10px;
+    width: 300px;
+}
+
+input {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+button {
+    padding: 10px;
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #218838;
+}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+{% endblock %}
+
+{% block content %}
+<div class="forgot-box">
+<form action="{% url 'forgotpass' %}" method="POST">
+    {% csrf_token %}
+
+    {% if ShowOtpField %}
+    <input type="text" name="otp" placeholder="Enter OTP">
+    {% elif ShowEmailfield %}
+    <input type="email" name="email" placeholder="Enter Your Registerd Email">
+    {% elif ShowPassField %}
+    <input type="text" name='newpass' placeholder="Enter new password">
+    <input type="password" name="newpass2" placeholder="Enter new password again">
+    {% endif %}
+
+    {% if err_msg %}
+    <p>{{err_msg}}</p>
+    {% endif %}
+
+    <button type="submit">Submit</button>
+</form>
+</div>
+{% endblock %}

@@ -1,0 +1,224 @@
+{% extends 'home.html' %} {% load static %} {% block content %}
+
+<style>
+  body {
+    font-family: "Poppins", sans-serif;
+    background-size: cover;
+    background-attachment: fixed;
+    min-height: 100vh;
+    transition: background-image 0.5s ease-in-out;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(2px);
+    z-index: -1;
+    transition: all 0.3s ease-in-out;
+  }
+  /* ================= REGISTER WRAPPER ================= */
+  .register-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 20px;
+  }
+
+  /* ================= CARD ================= */
+  .register-card {
+    max-width: 920px;
+    width: 100%;
+    background: #ffffff;
+    border-radius: 26px;
+    box-shadow: 0 30px 70px rgba(140, 29, 64, 0.2);
+    overflow: hidden;
+  }
+
+  /* ================= HEADER ================= */
+  .register-header {
+    background: linear-gradient(135deg, #8c1d40, #c03a6b);
+    padding: 45px 30px;
+    text-align: center;
+    color: white;
+  }
+
+  .register-title {
+    font-family: "Playfair Display", serif;
+    font-size: 2.6rem;
+    font-weight: 800;
+  }
+
+  .register-subtitle {
+    opacity: 0.95;
+    font-size: 1.05rem;
+  }
+
+  /* ================= BODY ================= */
+  .register-body {
+    padding: 45px 35px;
+  }
+
+  .section-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #8c1d40;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-title span {
+    font-size: 1.6rem;
+  }
+
+  /* ================= FORM ================= */
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  .form-group label {
+    font-weight: 600;
+    margin-bottom: 6px;
+    display: block;
+    color: #333;
+  }
+
+  .form-control {
+    border-radius: 14px;
+    padding: 12px 15px;
+    border: 2px solid #e9ecef;
+    transition: all 0.3s ease;
+  }
+
+  .form-control:focus {
+    border-color: #8c1d40;
+    box-shadow: 0 0 0 3px rgba(140, 29, 64, 0.12);
+  }
+
+  /* ================= ERRORS ================= */
+  .invalid-feedback {
+    display: block;
+    font-size: 0.85rem;
+    margin-top: 4px;
+  }
+
+  /* ================= BUTTON ================= */
+  .btn-register {
+    background: linear-gradient(135deg, #8c1d40, #d63a6c);
+    border: none;
+    padding: 16px;
+    border-radius: 50px;
+    color: white;
+    font-weight: 700;
+    font-size: 1.1rem;
+    width: 100%;
+    margin-top: 30px;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(140, 29, 64, 0.35);
+  }
+
+  .btn-register:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 45px rgba(140, 29, 64, 0.45);
+  }
+
+  /* ================= FOOTER ================= */
+  .login-link {
+    text-align: center;
+    margin-top: 30px;
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+  }
+
+  .login-link a {
+    color: #8c1d40;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .login-link a:hover {
+    text-decoration: underline;
+  }
+
+  /* ================= RESPONSIVE ================= */
+  @media (max-width: 768px) {
+    .register-body {
+      padding: 30px 20px;
+    }
+
+    .register-title {
+      font-size: 2.1rem;
+    }
+  }
+</style>
+
+<div class="register-wrapper">
+  <div class="register-card">
+    <!-- HEADER -->
+    <div class="register-header">
+      <h1 class="register-title">Create Your Account</h1>
+      <p class="register-subtitle">
+        Join Swastik and start making a real difference
+      </p>
+    </div>
+    <!-- BODY -->
+    <div class="register-body">
+      <form method="POST" action="">
+        {% csrf_token %}
+        <!-- PERSONAL INFO -->
+        <h3 class="section-title"><span>👤</span> Personal Information</h3>
+        <div class="row">
+          <div class="input-group my-2">
+            <input
+              type="text"
+              name="username"
+              class="form-control"
+              placeholder="Username"
+              aria-label="Username"
+              aria-describedby="basic-addon1"
+            />
+          </div>
+          <div class="input-group my-2">
+            
+            <input
+              type="email"
+              name="email"
+              class="form-control"
+              placeholder="Email"
+              aria-label="Email"
+              aria-describedby="basic-addon1"
+            />
+          </div>
+          <div class="input-group my-2">
+           
+            <input
+              type="password"
+              name="password"
+              class="form-control"
+              placeholder="Password"
+              aria-label="Password"
+              aria-describedby="basic-addon1"
+            />
+          </div>
+        </div>
+        <p style="color: red;">
+          {% if message %}
+            {{ message }}
+            {% endif %}
+        </p>
+        <button type="submit" class="btn-register">🚀 Create Account</button>
+      </form>
+
+      <div class="login-link">
+        Already have an account?
+        <a href="{% url 'login' %}">Sign In</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

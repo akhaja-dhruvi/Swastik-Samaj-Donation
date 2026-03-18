@@ -1,0 +1,17 @@
+body {
+  font-family: "Poppins", sans-serif;
+  background-size: cover;
+  background-attachment: fixed;
+  min-height: 100vh;
+  transition: background-image 0.5s ease-in-out;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(2px);
+  z-index: -1;
+  transition: all 0.3s ease-in-out;
+}

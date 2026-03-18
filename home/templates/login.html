@@ -1,0 +1,268 @@
+{% extends 'home.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+body {
+  background-image: url("{% static 'login_bg.jpg' %}");
+  background-size: cover;
+  background-attachment: fixed;
+  min-height: 100vh;
+  transition: background-image 0.5s ease-in-out;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(2px);
+  z-index: -1;
+  transition: all 0.3s ease-in-out;
+}
+.login-wrapper {
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-card {
+  border-radius: 24px;
+  border: none;
+  box-shadow: 0 25px 55px rgba(140, 29, 64, 0.25);
+}
+
+.login-title {
+  font-family: "Playfair Display", serif;
+  font-weight: 800;
+  color: #8c1d40;
+}
+
+.login-subtitle {
+  font-size: 0.95rem;
+  color: #666;
+}
+
+.form-control {
+  padding: 12px 14px;
+  border-radius: 12px;
+}
+
+.form-control:focus {
+  border-color: #8c1d40;
+  box-shadow: 0 0 0 0.2rem rgba(140, 29, 64, 0.15);
+}
+
+.alert {
+  border-radius: 12px;
+  font-size: 0.9rem;
+}
+
+.security-text {
+  font-size: 0.8rem;
+  color: #777;
+}
+
+/* Social Login Buttons */
+.social-login {
+  margin: 20px 0;
+  position: relative;
+}
+
+.social-login::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #e0e0e0;
+}
+
+.social-login span {
+  position: relative;
+  background: white;
+  padding: 0 15px;
+  color: #666;
+  font-size: 0.85rem;
+}
+
+.btn-google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #e9ecef;
+  border-radius: 12px;
+  background: white;
+  color: #333;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.btn-google:hover {
+  border-color: #8c1d40;
+  background: #fff5f7;
+  color: #8c1d40;
+}
+
+.btn-google img {
+  width: 20px;
+  height: 20px;
+}
+
+/* Divider */
+.divider {
+  display: flex;
+  align-items: center;
+  margin: 20px 0;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e0e0e0;
+}
+
+.divider span {
+  padding: 0 15px;
+  color: #999;
+  font-size: 0.85rem;
+}
+
+/* Forgot Password Link */
+.forgot-password {
+  color: #8c1d40;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.forgot-password:hover {
+  color: #6a1630;
+  text-decoration: underline;
+}
+
+/* Remember Me */
+.form-check-label {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.form-check-input:checked {
+  background-color: #8c1d40;
+  border-color: #8c1d40;
+}
+</style>
+
+<div class="login-wrapper container py-5">
+  <div class="row justify-content-center w-100">
+
+    <div class="col-md-5 col-lg-4">
+      <div class="card login-card p-4 p-md-5">
+
+        <!-- Title -->
+        <h2 class="login-title text-center mb-2">
+          Welcome Back 👋
+        </h2>
+
+        <!-- Subtitle -->
+        <p class="login-subtitle text-center mb-4">
+          Login to continue supporting meaningful causes
+        </p>
+
+        <!-- Messages -->
+        {% if messages %}
+          {% for message in messages %}
+            <div class="alert alert-danger text-center" role="alert">
+              {{ message }}
+            </div>
+          {% endfor %}
+        {% endif %}
+
+        <!-- Google Login Button -->
+        <div class="social-login">
+          <span>Sign in with</span>
+        </div>
+        <a href="/accounts/google/login/" class="btn-google mb-3">
+          Continue with Google
+        </a>
+
+        <div class="divider">
+          <span>or</span>
+        </div>
+
+        <!-- Login Form -->
+        <form method="post">
+          {% csrf_token %}
+
+          <div class="mb-3">
+            <label for="username" class="form-label fw-semibold">
+              Username
+            </label>
+            <input
+              type="text"
+              class="form-control"
+              id="username"
+              name="username"
+              placeholder="Enter your username"
+              required>
+          </div>
+
+          <div class="mb-3">
+            <label for="password" class="form-label fw-semibold">
+              Password
+            </label>
+            <input
+              type="password"
+              class="form-control"
+              id="password"
+              name="password"
+              placeholder="Enter your password"
+              required>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="rememberMe">
+              <label class="form-check-label" for="rememberMe">
+                Remember me
+              </label>
+            </div>
+            <a href="{% url 'forgotpass' %}" class="forgot-password">
+              Forgot Password?
+            </a>
+          </div>
+
+          <button type="submit" class="btn btn-main w-100 py-2 fw-semibold mt-2">
+            🔐 Login Securely
+          </button>
+        </form>
+
+        <!-- Footer -->
+        <div class="text-center mt-4">
+          <p class="mb-2">
+            Don't have an account?
+            <a href="{% url 'register' %}" class="fw-semibold" style="color:#8c1d40;">
+              Register here
+            </a>
+          </p>
+        </div>
+
+        <p class="text-center mt-3 security-text">
+          🔒 Your information is safe & securely encrypted
+        </p>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

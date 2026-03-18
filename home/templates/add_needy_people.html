@@ -1,0 +1,101 @@
+{% extends 'home.html' %}
+{% load static %}
+{% block extra_head %}
+    <style>
+        body {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        }
+
+        .form-card {
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .form-title {
+            color: #8c1d40;
+            font-weight: 700;
+        }
+
+        .btn-custom {
+            background-color: #8c1d40;
+            color: white;
+            border-radius: 25px;
+            padding: 8px 25px;
+        }
+
+        .btn-custom:hover {
+            background-color: #6d1532;
+        }
+
+        .form-control:focus {
+            box-shadow: none;
+            border-color: #8c1d40;
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card form-card p-4">
+                <h3 class="text-center mb-4 form-title">Add Needy Person Details</h3>
+
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <!-- Name -->
+                    <div class="mb-3">
+                        <label class="form-label">Needy Person Name</label>
+                        <input type="text" name="needyperson_name" class="form-control" maxlength="20" required>
+                    </div>
+
+                    <!-- Amount -->
+                    <div class="mb-3">
+                        <label class="form-label">Required Amount</label>
+                        <input type="number" name="amount" class="form-control" min="1" required>
+                    </div>
+
+                    <!-- Proof Image -->
+                    <div class="mb-3">
+                        <label class="form-label">Upload Proof (Optional)</label>
+                        <input type="file" name="proof" class="form-control" accept="image/*">
+                    </div>
+
+                    <!-- Reason -->
+                    <div class="mb-3">
+                        <label class="form-label">Reason for Help</label>
+                        <textarea name="reason" class="form-control" rows="4" required></textarea>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="mb-3">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" name="email" class="form-control" required>
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="mb-3">
+                        <label class="form-label">Phone Number</label>
+                        <input type="tel" name="phone" class="form-control" maxlength="10" pattern="[0-9]{10}" required>
+                        <small class="text-muted">Enter 10 digit phone number</small>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="text-center mt-4">
+                        <button type="submit" class="btn btn-custom">
+                            Submit Details
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

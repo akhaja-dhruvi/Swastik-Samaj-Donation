@@ -1,0 +1,272 @@
+{% extends 'home.html' %} {% load static %} {% block extra_head %}
+<style>
+  /* Dashboard specific styles */
+  .dashboard {
+    min-height: calc(100vh - 200px);
+    padding: 40px 0;
+  }
+
+  .dashboard-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .dashboard-title {
+    font-family: "Playfair Display", serif;
+    font-size: 2.5rem;
+    color: #8c1d40;
+    margin-bottom: 10px;
+  }
+
+  .dashboard-subtitle {
+    font-size: 1.1rem;
+    color: #666;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .stats-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+
+  .stat-card {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    transition: transform 0.3s;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .stat-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #8c1d40;
+    margin: 10px 0;
+  }
+
+  .stat-label {
+    color: #666;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .actions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+  }
+
+  .action-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    text-decoration: none;
+    color: #333;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s;
+    border: 2px solid transparent;
+  }
+
+  .action-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    border-color: #8c1d40;
+    color: #8c1d40;
+  }
+
+  .action-icon {
+    font-size: 2rem;
+    color: #8c1d40;
+    margin-bottom: 15px;
+  }
+
+  .action-card h4 {
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .action-card p {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 0;
+  }
+
+  .recent-donations {
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    margin-bottom: 30px;
+  }
+
+  .donation-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+  }
+
+  .donation-item:last-child {
+    border-bottom: none;
+  }
+
+  .donation-cause {
+    font-weight: 500;
+    color: #333;
+  }
+
+  .donation-amount {
+    color: #8c1d40;
+    font-weight: 600;
+  }
+
+  .donation-date {
+    color: #888;
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 768px) {
+    .dashboard {
+      padding: 20px;
+    }
+
+    .dashboard-title {
+      font-size: 2rem;
+    }
+
+    .stats-container {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+{% endblock %} {% block content %}
+<div class="dashboard">
+  <div class="container">
+    <!-- Header -->
+    <div class="dashboard-header">
+      <h1 class="dashboard-title">
+        Welcome, {{ user.first_name|default:user.username }}!
+      </h1>
+      <p class="dashboard-subtitle">
+        Your generosity is making a real difference in our community
+      </p>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-container">
+      <div class="stat-card">
+        <div class="stat-value">{{ donation_count|default:0 }}</div>
+        <div class="stat-label">Total Donations</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-value">₹{{ total_donated|default:0 }}</div>
+        <div class="stat-label">Total Amount</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-value">{{ lives_impacted|default:0 }}</div>
+        <div class="stat-label">Lives Impacted</div>
+      </div>
+    </div>
+
+    <!-- Recent Donations -->
+    {% if donations %}
+    <div class="recent-donations">
+      <h3
+        style="
+          color: #333;
+          margin-bottom: 20px;
+          padding-bottom: 15px;
+          border-bottom: 2px solid #f0f0f0;
+        "
+      >
+        Recent Donations
+      </h3>
+      {% for donation in donations|slice:":5" %}
+      <div class="donation-item">
+        <div>
+          <div class="donation-cause">{{ donation.get_cause_display }}</div>
+          <div class="donation-date">
+            {{ donation.created_at|date:"M d, Y" }}
+          </div>
+        </div>
+        <div class="donation-amount">₹{{ donation.amount }}</div>
+      </div>
+      {% endfor %} {% if donations.count > 5 %}
+      <div style="text-align: center; margin-top: 20px">
+        <a
+          href="#"
+          style="color: #8c1d40; text-decoration: none; font-weight: 500"
+        >
+          View all {{ donations.count }} donations →
+        </a>
+      </div>
+      {% endif %}
+    </div>
+    {% else %}
+    <div
+      style="
+        text-align: center;
+        padding: 40px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      "
+    >
+      <i
+        class="fas fa-gift"
+        style="font-size: 3rem; color: #8c1d40; margin-bottom: 20px"
+      ></i>
+      <h4 style="color: #333; margin-bottom: 15px">No donations yet</h4>
+      <p style="color: #666; margin-bottom: 25px">
+        Make your first donation and start making a difference!
+      </p>
+      <a href="{% url 'donation' %}" class="btn btn-danger px-4"
+        >Make First Donation</a
+      >
+    </div>
+    {% endif %}
+
+    <!-- Quick Actions -->
+    <h3 style="color: #333; margin: 40px 0 20px">Quick Actions</h3>
+    <div class="actions-grid">
+      <a href="{% url 'donation' %}" class="action-card">
+        <div class="action-icon"><i class="fas fa-plus-circle"></i></div>
+        <h4>Make Donation</h4>
+        <p>Support a cause you care about</p>
+      </a>
+
+      <a href="{% url 'profile' %}" class="action-card">
+        <div class="action-icon"><i class="fas fa-user-edit"></i></div>
+        <h4>View Profile</h4>
+        <p>Update your account information</p>
+      </a>
+
+      <a href="{% url 'fundraisers' %}" class="action-card">
+        <div class="action-icon"><i class="fas fa-search"></i></div>
+        <h4>Browse Causes</h4>
+        <p>Explore available campaigns</p>
+      </a>
+     
+      <a href="{% url 'about' %}" class="action-card">
+        <div class="action-icon"><i class="fas fa-info-circle"></i></div>
+        <h4>About Us</h4>
+        <p>Learn more about our mission</p>
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

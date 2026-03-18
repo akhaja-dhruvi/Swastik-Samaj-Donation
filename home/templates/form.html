@@ -1,0 +1,190 @@
+{% extends 'home.html' %} {% load static %} {% block content %}
+
+<style>
+  body {
+    font-family: "Poppins", sans-serif;
+    background-size: cover;
+    background-attachment: fixed;
+    min-height: 100vh;
+    transition: background-image 0.5s ease-in-out;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(2px);
+    z-index: -1;
+    transition: all 0.3s ease-in-out;
+  }
+  .donation-wrapper {
+    min-height: 90vh;
+    padding: 50px 20px;
+    background: linear-gradient(135deg, #f7f8fc, #e9ecf3);
+  }
+
+  .donation-card {
+    background: white;
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+    border: none;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .donation-title {
+    font-family: "Playfair Display", serif;
+    font-weight: 800;
+    color: #8c1d40;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .donation-subtitle {
+    color: #666;
+    font-size: 0.95rem;
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  .form-control {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+  }
+
+  .form-control:focus {
+    border-color: #8c1d40;
+    box-shadow: 0 0 0 0.2rem rgba(140, 29, 64, 0.15);
+  }
+
+  .btn-donate {
+    background: linear-gradient(135deg, #8c1d40, #c03a6b);
+    border: none;
+    padding: 14px;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    width: 100%;
+  }
+
+  .btn-donate:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(140, 29, 64, 0.35);
+  }
+
+  .security-text {
+    font-size: 0.8rem;
+    color: #777;
+    text-align: center;
+    margin-top: 20px;
+  }
+</style>
+
+<div class="page-content">
+  <div class="donation-wrapper">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+          <div class="card donation-card p-4 p-md-5">
+            <!-- Title -->
+            <h3 class="donation-title">Make a Donation</h3>
+
+            <!-- Subtitle -->
+            <p class="donation-subtitle">
+              Your contribution helps create meaningful impact in the Samaj
+            </p>
+
+            <!-- Donation Form -->
+            <form method="POST" action="{% url 'create_checkout_session' %}">
+              {% csrf_token %}
+
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label fw-semibold">Full Name</label>
+                  <input
+                    type="text"
+                    name="name"
+                    class="form-control"
+                    placeholder="Enter your full name"
+                    value="{{ user.username }}"
+                    required
+                    readonly
+                  />
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <label class="form-label fw-semibold">Email</label>
+                  <input
+                    type="email"
+                    name="email"
+                    value="{{ user.email }}"
+                    class="form-control"
+                    placeholder="Enter your email"
+                    required
+                    readonly
+                  />
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label fw-semibold">Phone</label>
+                  <input
+                    type="tel"
+                    name="phone"
+                    class="form-control"
+                    placeholder="Enter your phone number"
+                    required
+                  />
+                </div>
+                
+                <div class="col-md-6 mb-3">
+                  <label class="form-label fw-semibold">Cause</label>
+                  
+                  <input
+                    type="tel"
+                    name="cause"
+                    class="form-control"
+                    placeholder="{{ donationcard.title }}"
+                    value="{{ donationcard.title }}"
+                    required
+                    readonly
+                  />
+                  
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label fw-semibold"
+                  >Donation Amount (₹)</label
+                >
+                <input
+                  type="number"
+                  name="amount"
+                  class="form-control"
+                  placeholder="0"
+                  min="1"
+                  required
+                />
+              </div>
+
+              <button type="submit" class="btn btn-donate text-white">
+                Donate Now
+              </button>
+            </form>
+
+            <!-- Trust Note -->
+            <p class="security-text">
+              🔒 Your donation is secure and every contribution is tracked
+              transparently
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% endblock %}
+</div>

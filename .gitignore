@@ -1,0 +1,29 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+.venv/
+env/
+venv/
+ENV/
+
+# Databases
+db.sqlite3
+*.sqlite3
+
+# Media and Static files (generated at deployment)
+media/
+
+
+# IDE-specific files
+.vscode/
+.idea/
+
+# Local settings and environment variables
+.env
+local_settings.py
+
+# Operating System files
+.DS_Store # macOS

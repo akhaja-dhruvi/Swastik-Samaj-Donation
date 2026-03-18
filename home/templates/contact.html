@@ -1,0 +1,137 @@
+{% extends 'home.html' %}
+{% load static %}
+{% block extra_head %}
+<link href="{% static 'css/contact.css' %}" rel="stylesheet">
+{% endblock %}
+{% block content %}
+
+{% if messages %}
+{% for message in messages %}
+<p class='alert alert-{{ message.tags }}'> {{message}}</p>
+{% endfor %}
+{% endif %}
+<!-- ================= CONTACT HERO ================= -->
+<section class="py-5 text-center">
+  <div class="container">
+
+    <h1 class="fw-bold mb-3"
+        style="color:#8c1d40; font-family:'Playfair Display', serif;">
+      Contact Us
+    </h1>
+
+    <p class="text-muted mx-auto" style="max-width:750px;">
+      Have a question, suggestion, or want to collaborate with us?
+      We’d love to hear from you.
+    </p>
+
+  </div>
+</section>
+
+<!-- ================= CONTACT SECTION ================= -->
+<section class="container py-5">
+  <div class="row g-5 align-items-center">
+
+    <!-- LEFT INFO -->
+    <div class="col-md-5">
+
+      <h3 class="fw-bold mb-3" style="color:#8c1d40;">
+        Get in Touch
+      </h3>
+
+      <p style="line-height:1.8;">
+        Whether you’re a donor, beneficiary, or well-wisher,
+        Swastik Donation App is always open to connect and support.
+      </p>
+
+      <div class="mt-4">
+        <p class="mb-2">📍 <strong>India</strong></p>
+        <p class="mb-2">📞 +91 63541 19165</p>
+        <p class="mb-2">✉️ mistrynishtha578@gmail.com</p>
+        <p class="mb-2">📞 +91 6355868529</p>
+        <p class="mb-2">✉️ akhajadhruvi820@gmail.com</p>
+      </div>
+
+      <p class="mt-4 fw-semibold" style="color:#8c1d40;">
+        Transparency • Trust • Community
+      </p>
+
+    </div>
+
+    <!-- RIGHT FORM -->
+    <div class="col-md-7">
+
+      <div class="card border-0 shadow-lg rounded-4">
+        <div class="card-body p-4 p-md-5">
+
+          <h5 class="fw-bold mb-4" style="color:#8c1d40;">
+            Send Us a Message
+          </h5>
+
+          <form method="post">
+            {% csrf_token %}
+
+            <div class="mb-3">
+              <input type="text"
+              name = "name"
+                     class="form-control form-control-lg"
+                     placeholder="Your Full Name"
+                     required>
+            </div>
+
+            <div class="mb-3">
+              <input type="email"
+              name = "email"
+                     class="form-control form-control-lg"
+                     placeholder="Email Address"
+                     required>
+            </div>
+
+            <div class="mb-3">
+              <textarea class="form-control form-control-lg"
+              name = "message"
+                        rows="4"
+                        placeholder="Write your message here..."
+                        required></textarea>
+            </div>
+
+            <button type="submit"
+                    class="btn w-100 fw-semibold text-white"
+                    style="background:linear-gradient(135deg,#8c1d40,#d63a6c);
+                           border-radius:50px;
+                           padding:12px;">
+              Send Message
+            </button>
+
+          </form>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= OPTIONAL MAP / CTA ================= -->
+<section class="py-5">
+  <div class="container text-center">
+
+    <div class="p-5 rounded-4 shadow-lg"
+         style="background:linear-gradient(135deg,#8c1d40,#d63a6c); color:white;">
+
+      <h2 class="fw-bold mb-3">
+        Together, We Can Make a Difference
+      </h2>
+
+      <p class="mb-4">
+        Your voice matters. Reach out and be part of the change.
+      </p>
+
+     
+
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

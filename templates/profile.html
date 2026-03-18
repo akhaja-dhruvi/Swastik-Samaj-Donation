@@ -1,0 +1,281 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - {{ user.first_name|default:user.username }}</title>
+    <link rel="stylesheet" href="{% static 'css/profile.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+<div class="profile-container">
+  <div class="profile-header">
+    <div class="profile-avatar">
+      <i class="fas fa-user-circle"></i>
+    </div>
+    <div class="profile-info">
+      <h1>{{ user.first_name|default:user.username }}</h1>
+      <p>Manage your account information and view your donation history</p>
+      <a href="{% url 'logout' %}" class="logout-btn">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </a>
+    </div>
+  </div>
+
+  <div class="profile-content">
+    <!-- Personal Details Display -->
+    <div class="profile-section">
+      <h2><i class="fas fa-user"></i> Personal Details</h2>
+      <div class="personal-details-grid">
+        <div class="detail-card">
+          <div class="detail-icon">
+            <i class="fas fa-user-circle"></i>
+          </div>
+          <div class="detail-content">
+            <h4>Full Name</h4>
+            <p>{{ user.first_name }} {{ user.last_name }}</p>
+          </div>
+        </div>
+
+        <div class="detail-card">
+          <div class="detail-icon">
+            <i class="fas fa-at"></i>
+          </div>
+          <div class="detail-content">
+            <h4>Username</h4>
+            <p>{{ user.username }}</p>
+          </div>
+        </div>
+
+        <div class="detail-card">
+          <div class="detail-icon">
+            <i class="fas fa-envelope"></i>
+          </div>
+          <div class="detail-content">
+            <h4>Email</h4>
+            <p>{{ user.email }}</p>
+          </div>
+        </div>
+
+        <div class="detail-card">
+          <div class="detail-icon">
+            <i class="fas fa-phone"></i>
+          </div>
+          <div class="detail-content">
+            <h4>Phone</h4>
+            <p>{{ user.phone|default:"Not provided" }}</p>
+          </div>
+        </div>
+
+        <div class="detail-card">
+          <div class="detail-icon">
+            <i class="fas fa-map-marker-alt"></i>
+          </div>
+          <div class="detail-content">
+            <h4>Address</h4>
+            <p>{{ user.address|default:"Not provided" }}</p>
+            {% if user.city %}
+              <p>{{ user.city }}, {{ user.state }}</p>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="detail-card">
+          <div class="detail-icon">
+            <i class="fas fa-birthday-cake"></i>
+          </div>
+          <div class="detail-content">
+            <h4>Age</h4>
+            <p>{{ user.age|default:"Not provided" }}</p>
+          </div>
+        </div>
+
+        <div class="detail-card">
+          <div class="detail-icon">
+            <i class="fas fa-venus-mars"></i>
+          </div>
+          <div class="detail-content">
+            <h4>Gender</h4>
+            <p>{{ user.gender|default:"Not provided" }}</p>
+          </div>
+        </div>
+
+        <div class="detail-card">
+          <div class="detail-icon">
+            <i class="fas fa-calendar-alt"></i>
+          </div>
+          <div class="detail-content">
+            <h4>Member Since</h4>
+            <p>{{ user.date_joined|date:"F j, Y" }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Profile Edit Form -->
+    <div class="profile-section">
+      <h2><i class="fas fa-user-edit"></i> Edit Profile</h2>
+      <form method="post" class="profile-form">
+        {% csrf_token %}
+        <div class="form-sections">
+          <div class="form-section personal-info">
+            <h3>Personal Information</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="{{ form.username.id_for_label }}">Username</label>
+                {{ form.username }}
+                {% if form.username.errors %}
+                  <div class="error">{{ form.username.errors.0 }}</div>
+                {% endif %}
+              </div>
+
+              <div class="form-group">
+                <label for="{{ form.first_name.id_for_label }}">First Name</label>
+                {{ form.first_name }}
+              </div>
+
+              <div class="form-group">
+                <label for="{{ form.last_name.id_for_label }}">Last Name</label>
+                {{ form.last_name }}
+              </div>
+
+              <div class="form-group">
+                <label for="{{ form.age.id_for_label }}">Age</label>
+                {{ form.age }}
+              </div>
+
+              <div class="form-group">
+                <label for="{{ form.gender.id_for_label }}">Gender</label>
+                {{ form.gender }}
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section contact-info">
+            <h3>Contact Information</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="{{ form.email.id_for_label }}">Email</label>
+                {{ form.email }}
+                {% if form.email.errors %}
+                  <div class="error">{{ form.email.errors.0 }}</div>
+                {% endif %}
+              </div>
+
+              <div class="form-group">
+                <label for="{{ form.phone.id_for_label }}">Phone</label>
+                {{ form.phone }}
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section address-info">
+            <h3>Address Information</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="{{ form.address.id_for_label }}">Address</label>
+                {{ form.address }}
+              </div>
+
+              <div class="form-group">
+                <label for="{{ form.city.id_for_label }}">City</label>
+                {{ form.city }}
+              </div>
+
+              <div class="form-group">
+                <label for="{{ form.state.id_for_label }}">State</label>
+                {{ form.state }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">
+            <i class="fas fa-save"></i> Save Changes
+          </button>
+          <a href="{% url 'dashboard' %}" class="btn-secondary">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard
+          </a>
+        </div>
+      </form>
+    </div>
+
+    <!-- Donation Statistics -->
+    <div class="profile-section">
+      <h2><i class="fas fa-chart-line"></i> Donation Statistics</h2>
+      <div class="stats-overview">
+        <div class="stat-item">
+          <i class="fas fa-hand-holding-heart"></i>
+          <div class="stat-content">
+            <h3>{{ donation_count }}</h3>
+            <p>Total Donations</p>
+          </div>
+        </div>
+        <div class="stat-item">
+          <i class="fas fa-rupee-sign"></i>
+          <div class="stat-content">
+            <h3>₹{{ total_donated }}</h3>
+            <p>Total Amount Donated</p>
+          </div>
+        </div>
+        <div class="stat-item">
+          <i class="fas fa-calendar-alt"></i>
+          <div class="stat-content">
+            <h3>{{ donations|length|default:0 }}</h3>
+            <p>Campaigns Supported</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Donation History -->
+    <div class="profile-section">
+      <h2><i class="fas fa-history"></i> Donation History</h2>
+      {% if donations %}
+      <div class="donation-history">
+        {% for donation in donations %}
+        <div class="donation-item">
+          <div class="donation-info">
+            <h4>{{ donation.cause }}</h4>
+            <p><i class="fas fa-calendar"></i> {{ donation.created_at|date:"F j, Y" }}</p>
+            <p><i class="fas fa-user"></i> {{ donation.name }}</p>
+          </div>
+          <div class="donation-amount">
+            <span class="amount">₹{{ donation.amount }}</span>
+            <span class="status completed">Completed</span>
+            <a href="{% url 'download_receipt' donation.id %}" 
+              class="btn btn-outline-primary">
+              Download Receipt
+            </a>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="no-donations">
+        <i class="fas fa-inbox"></i>
+        <h3>No donations yet</h3>
+        <p>You haven't made any donations yet. Start making a difference today!</p>
+        <a href="{% url 'fundraisers' %}" class="btn-primary">
+          <i class="fas fa-plus"></i> Make Your First Donation
+        </a>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<!-- Success Message -->
+{% if messages %}
+<div class="messages">
+  {% for message in messages %}
+  <div class="message {{ message.tags }}">
+    <i class="fas fa-check-circle"></i> {{ message }}
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+</body>
+</html>

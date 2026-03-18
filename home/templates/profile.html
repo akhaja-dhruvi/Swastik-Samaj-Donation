@@ -1,0 +1,160 @@
+{% extends 'home.html' %}
+{% load static %}
+{% block extra_head %}
+<link href="{% static 'css/profile.css' %}" rel="stylesheet">
+{% endblock %}
+{% block content %}
+
+<!-- ========== PAGE BACKGROUND ========== -->
+<style>
+  body {
+    background-image: url("{% static 'img.jpg' %}");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+</style>
+
+<!-- ========== PROFILE PAGE ========== -->
+<div class="profile-container">
+  <div class="profile-card">
+
+    <!-- ===== HEADER ===== -->
+    <div class="profile-header">
+      <div class="profile-avatar">
+        {{ user.first_name|first|upper }}
+      </div>
+
+      <h1 class="profile-title">
+        {{ user.get_full_name|default:user.username }}
+      </h1>
+
+      <p class="profile-subtitle">
+        Manage your personal information and donations
+      </p>
+    </div>
+
+    <!-- ===== BODY ===== -->
+    <div class="profile-body">
+
+      <!-- ===== DONATION SUMMARY ===== -->
+      <div class="donation-stats">
+        <div class="stat-card">
+          <span class="stat-value">{{ donations|length }}</span>
+          <span class="stat-label">Total Donations</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-value">₹{{ total_donated }}</span>
+          <span class="stat-label">Total Amount Donated</span>
+        </div>
+      </div>
+
+      <!-- ===== PERSONAL DETAILS ===== -->
+      <div class="info-section">
+        <h2 class="info-title">👤 Personal Details</h2>
+
+        <div class="info-grid">
+          <div class="info-item">
+            <div class="info-label">Full Name</div>
+            <div class="info-value">
+              {{ user.get_full_name|default:"Not Provided" }}
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-label">Username</div>
+            <div class="info-value">{{ user.username }}</div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-label">Email</div>
+            <div class="info-value">{{ user.email }}</div>
+          </div>
+
+          {% if user.phone %}
+          <div class="info-item">
+            <div class="info-label">Phone</div>
+            <div class="info-value">{{ user.phone }}</div>
+          </div>
+          {% endif %}
+
+          {% if user.city %}
+          <div class="info-item">
+            <div class="info-label">City</div>
+            <div class="info-value">{{ user.city }}</div>
+          </div>
+          {% endif %}
+
+          {% if user.state %}
+          <div class="info-item">
+            <div class="info-label">State</div>
+            <div class="info-value">{{ user.state }}</div>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- ===== EDIT PROFILE ===== -->
+      <div class="info-section">
+        <h2 class="info-title">✏️ Edit Profile</h2>
+
+        <form method="post" class="profile-form">
+          {% csrf_token %}
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label>First Name</label>
+              {{ form.first_name }}
+            </div>
+
+            <div class="form-group">
+              <label>Last Name</label>
+              {{ form.last_name }}
+            </div>
+
+            <div class="form-group">
+              <label>Email</label>
+              {{ form.email }}
+            </div>
+
+            <div class="form-group">
+              <label>Phone</label>
+              {{ form.phone }}
+            </div>
+
+            <div class="form-group">
+              <label>City</label>
+              {{ form.city }}
+            </div>
+
+            <div class="form-group">
+              <label>State</label>
+              {{ form.state }}
+            </div>
+
+            <div class="form-group full-width">
+              <label>Address</label>
+              {{ form.address }}
+            </div>
+          </div>
+         <div class="form-action">
+        <a type="button" class="btn-profile" href="{% url 'logout' %}">
+          Logout
+        </a>
+      </div>
+          <div class="form-actions">
+            <button type="submit" class="btn-profile">
+              💾 Save Changes
+            </button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+{% endblock %}

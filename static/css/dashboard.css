@@ -1,0 +1,146 @@
+body {
+  font-family: "Poppins", sans-serif;
+  background-size: cover;
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+/* ================= DASHBOARD WRAPPER ================= */
+.dashboard-container {
+  min-height: 100vh;
+  padding: 50px 20px;
+  background: linear-gradient(135deg, #f7f8fc, #e9ecf3);
+}
+
+/* ================= HEADER ================= */
+.dashboard-header {
+  background: linear-gradient(135deg, #8c1d40, #c03a6b);
+  color: white;
+  padding: 45px 30px;
+  border-radius: 26px;
+  margin-bottom: 45px;
+  text-align: center;
+  box-shadow: 0 18px 45px rgba(140, 29, 64, 0.3);
+}
+
+.dashboard-title {
+  font-family: "Playfair Display", serif;
+  font-size: 2.8rem;
+  font-weight: 800;
+}
+
+.dashboard-subtitle {
+  opacity: 0.95;
+  font-size: 1.1rem;
+}
+
+/* ================= STATS ================= */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 28px;
+  margin-bottom: 50px;
+}
+
+.stat-card {
+  background: white;
+  border-radius: 22px;
+  padding: 32px;
+  box-shadow: 0 14px 35px rgba(0,0,0,0.12);
+  transition: all 0.35s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 22px 50px rgba(0,0,0,0.18);
+}
+
+.stat-icon {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.9rem;
+  margin-bottom: 18px;
+  color: white;
+}
+
+.icon-donation { background: linear-gradient(135deg, #8c1d40, #c03a6b); }
+.icon-amount   { background: linear-gradient(135deg, #28a745, #20c997); }
+.icon-impact   { background: linear-gradient(135deg, #ffc107, #fd7e14); }
+
+.stat-value {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: #222;
+}
+
+.stat-label {
+  color: #666;
+  font-weight: 500;
+}
+
+/* ================= SECTION ================= */
+.section-card {
+  background: white;
+  border-radius: 22px;
+  padding: 40px;
+  box-shadow: 0 14px 35px rgba(0,0,0,0.12);
+  margin-bottom: 40px;
+}
+
+.section-title {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #8c1d40;
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ================= PROFILE ================= */
+.profile-box {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 20px;
+  align-items: center;
+}
+
+.avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #8c1d40, #c03a6b);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: white;
+}
+
+/* ================= QUICK ACTIONS ================= */
+.action-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.btn-action {
+  background: linear-gradient(135deg, #8c1d40, #c03a6b);
+  color: white;
+  padding: 16px;
+  border-radius: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.btn-action:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(140, 29, 64, 0.35);
+  color: white;
+}

@@ -1,0 +1,257 @@
+body {
+  font-family: "Poppins", sans-serif;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* Background Slideshow */
+.slideshow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+}
+
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out;
+}
+
+.slide.active {
+  opacity: 1;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(2px);
+  z-index: -1;
+  transition: all 0.3s ease-in-out;
+}
+
+/* Page transition animations */
+.page-content {
+  opacity: 0;
+  animation: fadeIn 0.5s ease-in-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+  background: #ffffff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+.nav-link {
+  color: #666 !important;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.nav-link:hover {
+  color: #8c1d40 !important;
+}
+
+.nav-link.active {
+  color: #8c1d40 !important;
+  font-weight: 600;
+}
+
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 3px;
+  background: linear-gradient(135deg, #8c1d40, #d63a6c);
+  border-radius: 2px;
+}
+
+.brand-text {
+  font-family: "Playfair Display", serif;
+  font-size: 2rem;
+  font-weight: 800;
+  color: #8c1d40;
+}
+
+/* ================= HERO ================= */
+.hero {
+  padding: 130px 0 100px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 4rem;
+  font-weight: 800;
+}
+
+.hero span {
+  color: #8c1d40;
+}
+
+.hero p {
+  max-width: 700px;
+  margin: 20px auto;
+  font-size: 1.2rem;
+  color: #444;
+}
+
+.btn-main {
+  background: linear-gradient(135deg, #8c1d40, #d63a6c);
+  color: white;
+  border: none;
+  padding: 16px 40px;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  box-shadow: 0 15px 35px rgba(140, 29, 64, 0.4);
+  transition: 0.3s;
+}
+
+.btn-main:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 45px rgba(140, 29, 64, 0.55);
+}
+
+/* ================= DONATION CARDS ================= */
+.donation-card {
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.donation-card:hover {
+  transform: translateY(-10px);
+}
+
+.donation-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 16px;
+  margin-bottom: 15px;
+}
+
+/* ================= TRUST SECTION ================= */
+.trust-section {
+  padding: 90px 0;
+  background: #fff;
+}
+
+.trust-title {
+  font-family: "Playfair Display", serif;
+  font-weight: 800;
+  color: #222;
+}
+
+.trust-title span {
+  color: #8c1d40;
+}
+
+.trust-subtitle {
+  color: #666;
+  font-size: 1.05rem;
+  margin-top: 10px;
+}
+
+.trust-toggle {
+  display: inline-flex;
+  background: #f4f4f4;
+  border-radius: 30px;
+  padding: 6px;
+  margin: 35px 0;
+}
+
+.trust-toggle button {
+  border: none;
+  background: transparent;
+  padding: 10px 28px;
+  border-radius: 25px;
+  font-weight: 600;
+  color: #555;
+}
+
+.trust-toggle .active {
+  background: white;
+  color: #8c1d40;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+}
+
+.trust-card {
+  background: white;
+  border-radius: 22px;
+  padding: 35px 25px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+  height: 100%;
+  transition: all 0.3s ease;
+}
+
+.trust-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 45px rgba(140, 29, 64, 0.25);
+}
+
+.trust-icon {
+  width: 60px;
+  height: 60px;
+  background: #8c1d40;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 26px;
+  margin-bottom: 20px;
+}
+
+.trust-card h5 {
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.trust-card p {
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.6;
+}
+
+/* ================= FOOTER ================= */
+footer {
+  background: #8c1d40;
+  color: white;
+  padding: 60px 20px;
+  text-align: center;
+  margin-top: 80px;
+}

@@ -1,0 +1,719 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Swastik Donation App</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Custom CSS -->
+
+    <style>
+      /* static/css/home.css */
+      /* This file contains additional styles if needed */
+
+      /* Add any additional styles here */
+      .btn-danger {
+        background-color: #8c1d40;
+        border-color: #8c1d40;
+      }
+
+      .btn-danger:hover {
+        background-color: #6a1630;
+        border-color: #6a1630;
+      }
+
+      .btn-outline-danger {
+        color: #8c1d40;
+        border-color: #8c1d40;
+      }
+
+      .btn-outline-danger:hover {
+        background-color: #8c1d40;
+        border-color: #8c1d40;
+      }
+
+      /* Basic reset and global styles */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: #f8f9fa;
+        color: #333;
+      }
+
+      /* Slideshow */
+      .slideshow {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+      }
+
+      .slide {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-size: cover;
+        background-position: center;
+        opacity: 0;
+        transition: opacity 1s ease-in-out;
+      }
+
+      .slide.active {
+        opacity: 0.3;
+      }
+
+      /* Navbar */
+      .navbar {
+        background: rgba(255, 255, 255, 0.95) !important;
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+      }
+
+      .brand-text {
+        font-family: "Playfair Display", serif;
+        font-weight: 800;
+        font-size: 24px;
+        color: #8c1d40;
+      }
+
+      .nav-link {
+        font-weight: 500;
+        color: #555 !important;
+        transition: color 0.3s;
+      }
+
+      .nav-link:hover,
+      .nav-link.active {
+        color: #8c1d40 !important;
+      }
+
+      /* Hero Section */
+      .hero {
+        padding: 100px 0;
+        text-align: center;
+        position: relative;
+      }
+
+      .hero-wrapper {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .hero h1 {
+        font-family: "Playfair Display", serif;
+        font-size: 3.5rem;
+        font-weight: 800;
+        color: #333;
+        margin-bottom: 20px;
+      }
+
+      .hero h1 span {
+        color: #8c1d40;
+      }
+
+      .hero p {
+        font-size: 1.2rem;
+        color: #666;
+        line-height: 1.6;
+        margin-bottom: 30px;
+      }
+
+      /* Donation Cards */
+      .donation-card {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+        height: 100%;
+        cursor: pointer;
+      }
+
+      .donation-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      .donation-card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+      }
+
+      .donation-card h5 {
+        padding: 20px 20px 10px;
+        font-weight: 600;
+        color: #333;
+      }
+
+      .donation-card p {
+        padding: 0 20px 20px;
+        color: #666;
+        font-size: 0.9rem;
+      }
+
+      /* Trust Section */
+      .trust-section {
+        padding: 80px 0;
+        background: rgba(140, 29, 64, 0.05);
+      }
+
+      .trust-title {
+        font-family: "Playfair Display", serif;
+        font-size: 2.5rem;
+        color: #333;
+        margin-bottom: 15px;
+      }
+
+      .trust-title span {
+        color: #8c1d40;
+      }
+
+      .trust-subtitle {
+        font-size: 1.1rem;
+        color: #666;
+        margin-bottom: 40px;
+      }
+
+      .trust-toggle {
+        display: inline-flex;
+        background: white;
+        border-radius: 50px;
+        padding: 5px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        margin-bottom: 40px;
+      }
+
+      .trust-toggle button {
+        padding: 10px 30px;
+        border: none;
+        background: none;
+        border-radius: 50px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .trust-toggle button.active {
+        background: #8c1d40;
+        color: white;
+      }
+
+      .trust-card {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        height: 100%;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        text-align: center;
+        transition: transform 0.3s;
+      }
+
+      .trust-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .trust-icon {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+      }
+
+      .trust-card h5 {
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 15px;
+      }
+
+      .trust-card p {
+        color: #666;
+        font-size: 0.95rem;
+        line-height: 1.5;
+      }
+
+      /* About Section */
+      .about-swastik {
+        padding: 60px 0;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .about-swastik h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 2.2rem;
+        color: #8c1d40;
+        margin-bottom: 20px;
+      }
+
+      .about-swastik p {
+        font-size: 1.1rem;
+        color: #555;
+        line-height: 1.7;
+      }
+
+      /* Footer */
+      footer {
+        background: #8c1d40;
+        color: white;
+        text-align: center;
+        padding: 40px 20px;
+        margin-top: 60px;
+      }
+
+      footer h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.8rem;
+        margin-bottom: 15px;
+      }
+
+      footer p {
+        margin-bottom: 10px;
+        opacity: 0.9;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .hero h1 {
+          font-size: 2.5rem;
+        }
+
+        .hero {
+          padding: 60px 20px;
+        }
+
+        .trust-title {
+          font-size: 2rem;
+        }
+
+        .trust-toggle {
+          flex-direction: column;
+          width: 100%;
+          max-width: 300px;
+        }
+
+        .trust-toggle button {
+          width: 100%;
+          margin-bottom: 5px;
+        }
+      }
+    </style>
+
+    {% block extra_head %}{% endblock %}
+  </head>
+
+  <body>
+    <!-- Background Slideshow -->
+    <div class="slideshow">
+      <div class="slide active" style="background-image: url('{% static 'food.avif' %}');"></div>
+      <div class="slide" style="background-image: url('{% static 'edu.jpeg' %}');"></div>
+      <div class="slide" style="background-image: url('{% static 'blood.avif' %}');"></div>
+      <div class="slide" style="background-image: url('{% static 'money.jpg' %}');"></div>
+      <div class="slide" style="background-image: url('{% static 'cloth.jpg' %}');"></div>
+      <div class="slide" style="background-image: url('{% static 'unity.jpg' %}');"></div>
+      <div class="slide" style="background-image: url('{% static 'main.jpeg' %}');"></div>
+      <div class="slide" style="background-image: url('{% static 'social.jpg' %}');"></div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-light shadow-sm sticky-top">
+      <div class="container">
+        <a
+          class="navbar-brand d-flex align-items-center gap-2"
+          href="{% url 'home' %}"
+        >
+          <img
+            src="{% static 'logo.png' %}"
+            width="42"
+            height="42"
+            alt="Swastik Logo"
+            style="object-fit: contain"
+          />
+          <span class="brand-text">Swastik</span>
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          {% if user.is_authenticated %}
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'home' %}">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'fundraisers' %}">Fundraisers</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'about' %}">About Us</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'contact' %}">Contact Us</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'donations_list' %}">Donation</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'needypeople' %}">NeedyPeople</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'event_list' %}">Events</a>
+            </li>
+            {% if user.is_member %}
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'add_needy_person' %}">Add NeedyPeople</a>
+            </li>
+            {% endif %}
+            {% if user.username == 'admin'  %}
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'dashboard' %}">Dashboard</a>
+            </li>
+            {% endif %}
+          </ul>
+
+          <div class="d-flex align-items-center">
+            <a
+              href="{% url 'profile' %}"
+              class="btn btn-outline-dark rounded-circle p-2"
+            >
+              <i class="fas fa-user"></i>
+            </a>
+          </div>
+          {% else %}
+          <div class="ms-auto">
+            <a href="{% url 'login' %}" class="btn btn-danger px-4">Login</a>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </nav>
+
+    {% if messages %}
+{% for message in messages %}
+<p class='alert alert-{{ message.tags }}'> {{message}}</p>
+{% endfor %}
+{% endif %}
+
+    <main>
+      {% block content %}
+      <!-- ================= HERO ================= -->
+      <section class="hero">
+        <div class="container hero-wrapper">
+          <div>
+            <h1>Swastik Donation<br />for <span>Samaj</span></h1>
+            <p>
+              Swastik is a community-driven donation platform built to uplift
+              society, support the needy, and spread kindness through
+              transparent and meaningful contributions.
+            </p>
+            {% if not user.is_authenticated %}
+            <div class="mt-4">
+              <a href="{% url 'register' %}" class="btn btn-danger btn-lg px-5"
+                >Join Us</a
+              >
+              <a
+                href="{% url 'donorpage' %}"
+                class="btn btn-outline-danger btn-lg px-5 ms-3"
+                >Donate Now</a
+              >
+            </div>
+            {% endif %}
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= DONATION TYPES ================= -->
+      <section class="container py-5">
+        <h2 class="text-center mb-5 trust-title">Types of Donations</h2>
+
+        <div class="row g-4">
+          {% for donation in donation_types %}
+          <div class="col-md-4 col-sm-6">
+            <div
+              class="donation-card"
+              onclick="location.href='{% url 'donation' %}'"
+            >
+              <img
+                src="{% static donation.image %}"
+                alt="{{ donation.title }}"
+              />
+              <h5>{{ donation.title }}</h5>
+              <p>{{ donation.description }}</p>
+            </div>
+          </div>
+          {% empty %}
+          <!-- Default donation types -->
+          <div class="col-md-4 col-sm-6">
+             <div
+              class="donation-card"
+              
+            >
+              <img src="{% static 'food.avif' %}" alt="Food Donation" />
+              <h5>Food Donation</h5>
+              <p>Provide meals to families in need</p>
+            </div>
+          </div>
+          <div class="col-md-4 col-sm-6">
+             <div
+              class="donation-card"
+              
+            > 
+              <img src="{% static 'education.jpg' %}" alt="Education Support" />
+              <h5>Education Support</h5>
+              <p>Help children continue education</p>
+            </div>
+          </div>
+          <div class="col-md-4 col-sm-6">
+             <div
+              class="donation-card"
+              
+            > 
+              <img src="{% static 'blood.avif' %}" alt="Medical & Blood" />
+              <h5>Medical & Blood</h5>
+              <p>Support lifesaving treatments</p>
+            </div>
+          </div>
+          <div class="col-md-4 col-sm-6">
+             <div
+              class="donation-card"
+              
+            > 
+              <img src="{% static 'money.jpg' %}" alt="Financial Help" />
+              <h5>Financial Help</h5>
+              <p>Support urgent financial needs</p>
+            </div>
+          </div>
+          <div class="col-md-4 col-sm-6">
+             <div
+              class="donation-card"
+              
+            >
+              <img src="{% static 'cloth.jpg' %}" alt="Clothes Donation" />
+              <h5>Clothes Donation</h5>
+              <p>Provide warmth & dignity</p>
+            </div>
+          </div>
+          <div class="col-md-4 col-sm-6">
+             <div
+              class="donation-card"
+              
+            >
+              <img src="{% static 'unity.jpg' %}"  alt="Community Support" />
+              <h5>Community Support</h5>
+              <p>Strengthen Samaj initiatives</p>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </section>
+
+      <!-- ================= TRUST SECTION ================= -->
+      <section class="trust-section">
+        <div class="container text-center">
+          <h2 class="trust-title">Why People Trust <span>Swastik</span></h2>
+          <p class="trust-subtitle">
+            Our commitment to transparency and community-first values sets us
+            apart
+          </p>
+
+          <!-- Toggle -->
+          <div class="trust-toggle">
+            <button id="beneficiaryBtn" class="active">Beneficiary</button>
+            <button id="donorBtn">Donors</button>
+          </div>
+
+          <!-- BENEFICIARY CARDS -->
+          <div class="row g-4 mt-4" id="beneficiaryCards">
+            <div class="col-md-3 col-sm-6">
+              <div class="trust-card">
+                <div class="trust-icon">🎁</div>
+                <h5>Zero Platform Fees</h5>
+                <p>
+                  Only actual payment processing charges apply with a
+                  transparent voluntary contribution model.
+                </p>
+              </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+              <div class="trust-card">
+                <div class="trust-icon">⏱</div>
+                <h5>Fast Withdrawals</h5>
+                <p>
+                  Funds are transferred within 24 hours for Indian bank
+                  accounts.
+                </p>
+              </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+              <div class="trust-card">
+                <div class="trust-icon">❤️</div>
+                <h5>Community Matching</h5>
+                <p>
+                  Samaj members and donors contribute together to multiply
+                  impact.
+                </p>
+              </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+              <div class="trust-card">
+                <div class="trust-icon">👥</div>
+                <h5>Dedicated Support</h5>
+                <p>
+                  Personalized support available via WhatsApp, call and email.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- DONOR CARDS -->
+          <div class="row g-4 mt-4 d-none" id="donorCards">
+            <div class="col-md-3 col-sm-6">
+              <div class="trust-card">
+                <div class="trust-icon">🔕</div>
+                <h5>No Spam</h5>
+                <p>
+                  We never call or spam you with donation requests via SMS or
+                  WhatsApp.
+                </p>
+              </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+              <div class="trust-card">
+                <div class="trust-icon">📄</div>
+                <h5>Full Transparency</h5>
+                <p>
+                  Clear breakup of funds raised, deductions, and transfers
+                  provided.
+                </p>
+              </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+              <div class="trust-card">
+                <div class="trust-icon">🛡</div>
+                <h5>Data Privacy</h5>
+                <p>
+                  Your personal information is never shared with third parties.
+                </p>
+              </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+              <div class="trust-card">
+                <div class="trust-icon">🔄</div>
+                <h5>Regular Updates</h5>
+                <p>
+                  Frequent beneficiary and project updates via email and
+                  WhatsApp.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= ABOUT ================= -->
+      <div class="container">
+        <div class="about-swastik text-center">
+          <h3>About Swastik Donation App</h3>
+          <p>
+            Swastik Donation App is a community-focused digital platform
+            designed to empower Samaj through small yet meaningful
+            contributions. It connects donors directly with genuine social
+            causes, ensuring transparency, trust, and real-world impact.
+          </p>
+          <p class="mt-4 fw-semibold">
+            Small Donations. Big Change. Stronger Samaj.
+          </p>
+        </div>
+      </div>
+      {% endblock %}
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+      <h3>Swastik Donation App</h3>
+      <p class="mt-2">Small Donations • Big Change • Stronger Samaj</p>
+      <p>
+        <i class="fas fa-phone"></i> +91 6354119165 |
+        <i class="fas fa-envelope"></i> mistrynishtha578@gmail.com
+      </p>
+      <p>
+        <i class="fas fa-phone"></i> +91 6355868529 |
+        <i class="fas fa-envelope"></i> akhajadhruvi820@gmail.com
+      </p>
+      <p class="mt-4">© 2025 Swastik Donation App</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      // Slideshow
+      let slides = document.querySelectorAll(".slide");
+      let currentSlide = 0;
+
+      function nextSlide() {
+        slides[currentSlide].classList.remove("active");
+        currentSlide = (currentSlide + 1) % slides.length;
+        slides[currentSlide].classList.add("active");
+      }
+
+      // Change slide every 5 seconds
+      setInterval(nextSlide, 5000);
+
+      // Trust section toggle
+      document
+        .getElementById("beneficiaryBtn")
+        .addEventListener("click", function () {
+          this.classList.add("active");
+          document.getElementById("donorBtn").classList.remove("active");
+          document
+            .getElementById("beneficiaryCards")
+            .classList.remove("d-none");
+          document.getElementById("donorCards").classList.add("d-none");
+        });
+
+      document
+        .getElementById("donorBtn")
+        .addEventListener("click", function () {
+          this.classList.add("active");
+          document.getElementById("beneficiaryBtn").classList.remove("active");
+          document.getElementById("donorCards").classList.remove("d-none");
+          document.getElementById("beneficiaryCards").classList.add("d-none");
+        });
+    </script>
+
+    {% block extra_scripts %}{% endblock %}
+  </body>
+</html>
