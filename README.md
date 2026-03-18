@@ -81,3 +81,35 @@ This project improves **transparency, trust, and efficiency** in donation system
 We would like to thank our guides and institution for their support in completing this project.
 
 ---
+
+
+## ⚙️ Installation & Setup
+
+### 🔹 Step 1: Clone the Repository
+
+git clone https://github.com/akhaja-dhruvi/Swastik-Samaj-Donation.git
+cd swastik-donation
+
+
+## Install Dependencies
+
+pip install -r requirements.txt
+
+## Apply Migrations
+
+python manage.py makemigrations
+python manage.py migrate
+
+## Setup .env
+
+Copy the sample environment file:
+
+Generate Your APIs Key
+
+## Create Superuser (Admin)
+
+python manage.py createsuperuser
+
+## Run the Server
+
+python manage.py runserver
